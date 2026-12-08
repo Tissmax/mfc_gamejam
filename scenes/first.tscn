@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dn21pwuct3lku"]
+
+[ext_resource type="Texture2D" uid="uid://iopsr5ej6e65" path="res://assets/masseur_test.png" id="1_pquk8"]
+[ext_resource type="Script" uid="uid://85aw750vxrso" path="res://scripts/scene.gd" id="1_vr3ni"]
+
+[node name="First" type="Sprite2D" unique_id=821237708]
+texture = ExtResource("1_pquk8")
+hframes = 2
+script = ExtResource("1_vr3ni")
+metadata/_custom_type_script = "uid://85aw750vxrso"

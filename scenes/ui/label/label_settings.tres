@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bwy2uv3n85s5x"]
+
+[sub_resource type="SystemFont" id="SystemFont_ktxls"]
+
+[resource]
+font = SubResource("SystemFont_ktxls")
+font_size = 20
