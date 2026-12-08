@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dmxoxjyea8871"]
+
+[ext_resource type="LabelSettings" uid="uid://bwy2uv3n85s5x" path="res://scenes/ui/label/label_settings.tres" id="1_nnfdp"]
+[ext_resource type="Script" uid="uid://c2dylcnof7yoa" path="res://scenes/ui/ui.gd" id="1_s64wo"]
+[ext_resource type="PackedScene" uid="uid://ptu4y7k1boi6" path="res://scenes/ui/satisfaction_bar.tscn" id="3_dqg8s"]
+
+[node name="Ui" type="Control" unique_id=1320544068]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s64wo")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1225230704]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=67337597]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=848708087]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TEST"
+label_settings = ExtResource("1_nnfdp")
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=1274371141]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1162600983]
+layout_mode = 2
+theme_override_constants/margin_bottom = 450
+
+[node name="SatisfactionBar" parent="MarginContainer/VBoxContainer" unique_id=2072163569 instance=ExtResource("3_dqg8s")]
+unique_name_in_owner = true
+layout_mode = 2

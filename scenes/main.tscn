@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://cfyw2a4imy5l"]
 
-[ext_resource type="LabelSettings" uid="uid://bwy2uv3n85s5x" path="res://scenes/ui/label/label_settings.tres" id="1_0wfyh"]
 [ext_resource type="Script" uid="uid://dh60xhrufnti3" path="res://scripts/main.gd" id="1_jyhfs"]
-[ext_resource type="PackedScene" uid="uid://ptu4y7k1boi6" path="res://scenes/ui/satisfaction_bar.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://dmxoxjyea8871" path="res://scenes/ui/UI.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://cwcalufe4tp8s" path="res://scenes/heart_beat.tscn" id="2_tbgi4"]
 
 [sub_resource type="Curve" id="Curve_jyhfs"]
@@ -10,53 +9,18 @@ _limits = [0.0, 1.0, 0.0, 15.0]
 _data = [Vector2(0, 0.21570241), 0.0, 0.007923633, 0, 0, Vector2(8.6, 0.48966938), 0.08953167, 0.08953167, 0, 0, Vector2(14.5, 0.9838843), -0.0053275023, 0.0, 0, 0]
 point_count = 3
 
-[node name="Main" type="Control" unique_id=2078399807 node_paths=PackedStringArray("satisfaction_bar")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Main" type="Node2D" unique_id=1177651624 node_paths=PackedStringArray("satisfaction_bar")]
 script = ExtResource("1_jyhfs")
 first_scene = "uid://dn21pwuct3lku"
-satisfaction_bar = NodePath("MarginContainer/VBoxContainer/SatisfactionBar")
+satisfaction_bar = NodePath("")
 progress_decrease_rate = 15.0
 click_rate_curve = SubResource("Curve_jyhfs")
 click_window = 0.25
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1912552484]
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
-theme_override_constants/margin_left = 50
-theme_override_constants/margin_top = 50
-theme_override_constants/margin_right = 50
-theme_override_constants/margin_bottom = 25
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=346325671]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1921301134]
+[node name="SceneRoot" type="Node2D" parent="." unique_id=1787788586]
 unique_name_in_owner = true
-layout_mode = 2
-text = "TEST"
-label_settings = ExtResource("1_0wfyh")
-horizontal_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=1803114277]
-custom_minimum_size = Vector2(0, 25)
-layout_mode = 2
+[node name="HeartBeat" parent="." unique_id=1204179472 instance=ExtResource("2_tbgi4")]
+position = Vector2(577, 122)
 
-[node name="HeartBeat" parent="MarginContainer/VBoxContainer/CenterContainer" unique_id=185941495 instance=ExtResource("2_tbgi4")]
-position = Vector2(526, -537)
-
-[node name="SceneRoot" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1072560881]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="SatisfactionBar" parent="MarginContainer/VBoxContainer" unique_id=94330407 instance=ExtResource("2_sugp2")]
-unique_name_in_owner = true
-layout_mode = 2
-
-[connection signal="heart_beat" from="MarginContainer/VBoxContainer/CenterContainer/HeartBeat" to="." method="_on_heart_beat"]
+[node name="Ui" parent="." unique_id=1320544068 instance=ExtResource("2_0wfyh")]

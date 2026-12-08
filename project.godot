@@ -15,6 +15,10 @@ run/main_scene="uid://cfyw2a4imy5l"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SoundManager="*uid://w32mi15cejwo"
+
 [input]
 
 click={

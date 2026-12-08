@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://85aw750vxrso" path="res://scripts/scene.gd" id="1_vr3ni"]
 
 [node name="First" type="Sprite2D" unique_id=821237708]
+position = Vector2(579, 326)
 texture = ExtResource("1_pquk8")
 hframes = 2
 script = ExtResource("1_vr3ni")
