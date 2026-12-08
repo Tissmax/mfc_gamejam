@@ -8,4 +8,5 @@ position = Vector2(579, 326)
 texture = ExtResource("1_pquk8")
 hframes = 2
 script = ExtResource("1_vr3ni")
+next_satisfaction_scene = "uid://dlyfj0r6ldn57"
 metadata/_custom_type_script = "uid://85aw750vxrso"

@@ -22,11 +22,14 @@ var heart_beat_synced_count: float
 var handler: SatisfactionHandler
 
 func _ready() -> void:
-	load_scene(first_scene)
 	satisfaction_bar = ui.satisfaction_bar
 	label = ui.label
 	satisfaction_bar.value = satisfaction
 	handler = SatisfactionHandler.new(click_rate_curve, click_window)
+	
+	SceneManager.scene_changed.connect(_on_scene_changed)
+	SceneManager.scene_root = scene_root
+	SceneManager.load_scene(first_scene)
 	# SoundManager.play()
 
 func _process(delta: float) -> void:
@@ -35,13 +38,12 @@ func _process(delta: float) -> void:
 		SoundManager.current_satisfaction = satisfaction
 	label.text = str(handler.get_clicks_per_second())
 
-func load_scene(scene_path: String) -> void:
-	if current_scene:
-		current_scene.queue_free()
-	var scene = load(scene_path) as PackedScene
-	var instance = scene.instantiate()
-	scene_root.add_child(instance)
-	current_scene = instance
+	if current_scene.heartsync_scene_change_threshold <= heart_beat_synced_count:
+		SceneManager.load_next_heartsync()
+	
+	if current_scene.satisfacation_scene_change_threshold <= satisfaction:
+		SceneManager.load_next_satisfaction()
+	
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("click"):
@@ -54,16 +56,19 @@ func _input(_event: InputEvent) -> void:
 
 func _handle_satisfaction() -> void:
 	var value = clampf(handler.get_satisfaction(), 0, 100)
-	print(value)
 	satisfaction += value 
 
 func _handle_heartbeat() -> void:
-	if is_heart_beat_synced:
-		heart_beat_synced_count = clampf(heart_beat_synced_count + 2, 0, 100)
+	if is_heart_beat_synced and handler.get_clicks_per_second() < 2:
+		heart_beat_synced_count = clampf(heart_beat_synced_count + 5, 0, 100)
 	else:
-		heart_beat_synced_count = clampf(heart_beat_synced_count - 2, 0, 100)
+		heart_beat_synced_count = clampf(heart_beat_synced_count - 5, 0, 100)
+	print(heart_beat_synced_count)
 
 func _on_heart_beat(heart_beat_delay: float) -> void:
 	is_heart_beat_synced = true
 	await get_tree().create_timer(heart_beat_delay).timeout
 	is_heart_beat_synced = false
+
+func _on_scene_changed(scene: Scene):
+	current_scene = scene

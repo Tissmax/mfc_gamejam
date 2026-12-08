@@ -27,6 +27,5 @@ func get_clicks_per_second() -> float:
 	return 0.0
 
 func get_satisfaction() -> float:
-	print(get_clicks_per_second())
 	return satisfaction_curve.sample_baked(get_clicks_per_second())
 	

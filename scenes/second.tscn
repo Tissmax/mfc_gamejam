@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dlyfj0r6ldn57"]
+
+[ext_resource type="Script" uid="uid://85aw750vxrso" path="res://scripts/scene.gd" id="1_efdx0"]
+[ext_resource type="Texture2D" uid="uid://dxe6hgh7sdr1b" path="res://assets/masseur_test2.png" id="1_ofxyk"]
+
+[node name="Second" type="Sprite2D" unique_id=509284992]
+position = Vector2(571, 326)
+texture = ExtResource("1_ofxyk")
+hframes = 2
+script = ExtResource("1_efdx0")
+satisfacation_scene_change_threshold = 50.0
+metadata/_custom_type_script = "uid://85aw750vxrso"

@@ -7,11 +7,8 @@
 texture = ExtResource("1_fgfdi")
 hframes = 2
 script = ExtResource("1_40dp3")
-metadata/_custom_type_script = "uid://dukf2mi4f6dup"
 
 [node name="Timer" type="Timer" parent="." unique_id=292538041]
 wait_time = 2.0
-one_shot = true
-autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

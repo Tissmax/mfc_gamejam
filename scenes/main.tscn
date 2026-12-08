@@ -9,10 +9,9 @@ _limits = [0.0, 1.0, 0.0, 15.0]
 _data = [Vector2(0, 0.21570241), 0.0, 0.007923633, 0, 0, Vector2(8.6, 0.48966938), 0.08953167, 0.08953167, 0, 0, Vector2(14.5, 0.9838843), -0.0053275023, 0.0, 0, 0]
 point_count = 3
 
-[node name="Main" type="Node2D" unique_id=1177651624 node_paths=PackedStringArray("satisfaction_bar")]
+[node name="Main" type="Node2D" unique_id=1177651624]
 script = ExtResource("1_jyhfs")
 first_scene = "uid://dn21pwuct3lku"
-satisfaction_bar = NodePath("")
 progress_decrease_rate = 15.0
 click_rate_curve = SubResource("Curve_jyhfs")
 click_window = 0.25
@@ -24,3 +23,5 @@ unique_name_in_owner = true
 position = Vector2(577, 122)
 
 [node name="Ui" parent="." unique_id=1320544068 instance=ExtResource("2_0wfyh")]
+
+[connection signal="heart_beat" from="HeartBeat" to="." method="_on_heart_beat"]

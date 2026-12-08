@@ -10,6 +10,8 @@ var is_massage: bool = true
 signal heart_beat(heart_beat_delay: float)
 
 func _ready() -> void:
+	timer.one_shot = true
+	timer.autostart = false
 	timer.start(heart_beat_off_time)
 
 func _on_timer_timeout() -> void:  
@@ -20,4 +22,4 @@ func _on_timer_timeout() -> void:
 	else:
 		is_massage = true
 		timer.start(heart_beat_off_time)
-		animate()
+	animate()
