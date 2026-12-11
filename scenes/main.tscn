@@ -3,7 +3,12 @@
 [ext_resource type="LabelSettings" uid="uid://bwy2uv3n85s5x" path="res://scenes/ui/label/label_settings.tres" id="1_0wfyh"]
 [ext_resource type="Script" uid="uid://dh60xhrufnti3" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://ptu4y7k1boi6" path="res://scenes/ui/satisfaction_bar.tscn" id="2_sugp2"]
-[ext_resource type="PackedScene" uid="uid://cwcalufe4tp8s" path="res://scenes/heart_beat.tscn" id="2_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://iopsr5ej6e65" path="res://assets/masseur_test.png" id="2_tbgi4"]
+[ext_resource type="Script" uid="uid://barmwos75adv4" path="res://scenes/ui/rescue_indicator.gd" id="5_tefeu"]
+[ext_resource type="Texture2D" uid="uid://bx6xemidksmuh" path="res://icon.svg" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://c6v8v6p22bwl3" path="res://scenes/portrait.gd" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://du7ins41xyx4b" path="res://scenes/items/coca.tscn" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://dbg15mevsw0mh" path="res://scenes/items/test.tscn" id="9_85g3d"]
 
 [sub_resource type="Curve" id="Curve_jyhfs"]
 _limits = [0.0, 1.0, 0.0, 15.0]
@@ -17,12 +22,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_jyhfs")
-first_scene = "uid://dn21pwuct3lku"
-satisfaction_bar = NodePath("MarginContainer/VBoxContainer/SatisfactionBar")
+satisfaction_bar = NodePath("MarginContainer/HBoxContainer/VBoxContainer/SatisfactionBar")
 progress_decrease_rate = 15.0
 click_rate_curve = SubResource("Curve_jyhfs")
 click_window = 0.25
+
+[node name="Fond" type="Sprite2D" parent="." unique_id=1565838549]
+position = Vector2(574, 326)
+texture = ExtResource("2_tbgi4")
+hframes = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1912552484]
 layout_mode = 0
@@ -33,30 +43,83 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 25
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=346325671]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1249535065]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1921301134]
-unique_name_in_owner = true
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=346325671]
 layout_mode = 2
-text = "TEST"
+
+[node name="ClickRate" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1921301134]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "12.3"
 label_settings = ExtResource("1_0wfyh")
 horizontal_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=1803114277]
-custom_minimum_size = Vector2(0, 25)
-layout_mode = 2
-
-[node name="HeartBeat" parent="MarginContainer/VBoxContainer/CenterContainer" unique_id=185941495 instance=ExtResource("2_tbgi4")]
-position = Vector2(526, -537)
-
-[node name="SceneRoot" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1072560881]
+[node name="SatisfactionBar" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=94330407 instance=ExtResource("2_sugp2")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+fill_mode = 3
 
-[node name="SatisfactionBar" parent="MarginContainer/VBoxContainer" unique_id=94330407 instance=ExtResource("2_sugp2")]
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1626407153]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=1803114277]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RescueIndicator" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer3/CenterContainer" unique_id=1973947051]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5_tefeu")
+early_tolerance = 0.3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1344443821]
+layout_mode = 2
+
+[node name="Portrait" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=788944423]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer2/Portrait" unique_id=2126710717]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Portrait" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer2/Portrait/MarginContainer" unique_id=145982134]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("6_tefeu")
+script = ExtResource("7_o6xl0")
+
+[node name="Effects" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=150550460]
+layout_mode = 2
+text = "Effects"
+
+[node name="EffectRoot" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1506273204]
 unique_name_in_owner = true
 layout_mode = 2
 
-[connection signal="heart_beat" from="MarginContainer/VBoxContainer/CenterContainer/HeartBeat" to="." method="_on_heart_beat"]
+[node name="Coca" parent="." unique_id=409038421 instance=ExtResource("8_tipki")]
+position = Vector2(568, 315)
+scale = Vector2(0.2, 0.2)
+
+[node name="Test" parent="." unique_id=144964052 instance=ExtResource("9_85g3d")]
+position = Vector2(753, 488)
+scale = Vector2(0.2, 0.2)
+description = "Test"
+
+[connection signal="used" from="Coca" to="." method="_on_item_used"]
+[connection signal="used" from="Test" to="." method="_on_item_used"]

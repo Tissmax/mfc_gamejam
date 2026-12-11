@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://du7ins41xyx4b"]
+
+[ext_resource type="Texture2D" uid="uid://bauhepedayp2a" path="res://assets/COCA-33cl.jpg" id="1_e8q1g"]
+[ext_resource type="Script" uid="uid://bpm5myfpiihhs" path="res://scripts/items/item.gd" id="1_gc5by"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kc5gv"]
+radius = 250.0
+
+[node name="Coca" type="Node2D" unique_id=1485499052 node_paths=PackedStringArray("sprite", "detection")]
+scale = Vector2(0.12125, 0.12125)
+script = ExtResource("1_gc5by")
+sprite = NodePath("Sprite2D")
+detection = NodePath("Area2D")
+consume_on_use = false
+description = "Coca"
+metadata/_custom_type_script = "uid://bpm5myfpiihhs"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=404239271]
+position = Vector2(-8.247421, 0)
+scale = Vector2(0.46262884, 0.46262884)
+texture = ExtResource("1_e8q1g")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=330163401]
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1461227126]
+shape = SubResource("CircleShape2D_kc5gv")
