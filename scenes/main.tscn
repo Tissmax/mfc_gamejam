@@ -4,16 +4,42 @@
 [ext_resource type="Script" uid="uid://dh60xhrufnti3" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://ptu4y7k1boi6" path="res://scenes/ui/satisfaction_bar.tscn" id="2_sugp2"]
 [ext_resource type="Texture2D" uid="uid://djgw8krfrhu51" path="res://assets/background.png" id="2_tipki"]
+[ext_resource type="Script" uid="uid://jgjoas3fpyow" path="res://addons/flickering_light/flickering_point_light_2d.gd" id="3_tipki"]
 [ext_resource type="Script" uid="uid://barmwos75adv4" path="res://scenes/ui/rescue_indicator.gd" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cja387flr0h8r" path="res://scenes/portrait.tscn" id="6_tipki"]
-[ext_resource type="PackedScene" uid="uid://du7ins41xyx4b" path="res://scenes/items/coca.tscn" id="8_tipki"]
-[ext_resource type="PackedScene" uid="uid://dbg15mevsw0mh" path="res://scenes/items/test.tscn" id="9_85g3d"]
 [ext_resource type="Script" uid="uid://w32mi15cejwo" path="res://scripts/sound_manager.gd" id="9_choun"]
 
 [sub_resource type="Curve" id="Curve_jyhfs"]
 _limits = [-5.0, 25.0, 0.0, 15.0]
 _data = [Vector2(0, -5), 0.0, 2.8, 0, 0, Vector2(10.6, 16.136364), 0.0, 0.0, 0, 0, Vector2(14.950001, 25), -0.022697989, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_o6xl0"]
+offsets = PackedFloat32Array(0, 0.768)
+colors = PackedColorArray(0, 0, 0, 1, 0.83137256, 0.827451, 0.827451, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tipki"]
+gradient = SubResource("Gradient_o6xl0")
+fill = 1
+fill_from = Vector2(0.50289017, 0.63583815)
+
+[sub_resource type="Gradient" id="Gradient_85g3d"]
+colors = PackedColorArray(0.55828667, 0.55828655, 0.55828655, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_choun"]
+gradient = SubResource("Gradient_85g3d")
+fill = 1
+fill_from = Vector2(0.5, 0.4768786)
+fill_to = Vector2(0.9219653, 0.21387284)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tipki"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_85g3d"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_choun"]
+light_mode = 1
 
 [node name="Main" type="Control" unique_id=2078399807]
 layout_mode = 3
@@ -41,25 +67,38 @@ clicks_loss_per_level = Dictionary[int, int]({
 3: 10,
 4: 12
 })
+label_popup_color = Color(1, 1, 1, 1)
 
 [node name="Fond" type="Sprite2D" parent="." unique_id=1565838549]
 position = Vector2(574, 326)
 texture = ExtResource("2_tipki")
 
-[node name="Panel" type="Panel" parent="Fond" unique_id=306245111]
-offset_left = 398.0
-offset_top = -328.0
-offset_right = 582.0
-offset_bottom = 321.0
+[node name="Lights" type="Node2D" parent="." unique_id=1214413829]
 
-[node name="Panel" type="Panel" parent="Fond/Panel" unique_id=49809868]
-layout_mode = 0
-offset_left = -978.0
-offset_top = 6.0
-offset_right = -824.0
-offset_bottom = 655.0
+[node name="Ambiance" type="PointLight2D" parent="Lights" unique_id=338191547]
+position = Vector2(573, 324)
+scale = Vector2(18, 10.375001)
+blend_mode = 1
+texture = SubResource("GradientTexture2D_tipki")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1912552484]
+[node name="Left" type="PointLight2D" parent="Lights" unique_id=441817450]
+position = Vector2(419.50015, 253.49997)
+scale = Vector2(8.015625, 7.296875)
+texture = SubResource("GradientTexture2D_choun")
+script = ExtResource("3_tipki")
+speed = 6.0
+metadata/_custom_type_script = "uid://jgjoas3fpyow"
+
+[node name="Right" type="PointLight2D" parent="Lights" unique_id=867866577]
+position = Vector2(748.5001, 249.49998)
+scale = Vector2(8.015625, 7.296875)
+texture = SubResource("GradientTexture2D_choun")
+script = ExtResource("3_tipki")
+pattern = "mmaaaammm"
+speed = 4.0
+metadata/_custom_type_script = "uid://jgjoas3fpyow"
+
+[node name="Ui" type="MarginContainer" parent="." unique_id=1912552484]
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -68,13 +107,14 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 25
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1249535065]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui" unique_id=1249535065]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=346325671]
+[node name="VBoxContainer" type="VBoxContainer" parent="Ui/HBoxContainer" unique_id=346325671]
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 
-[node name="ClickRate" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1921301134]
+[node name="ClickRate" type="Label" parent="Ui/HBoxContainer/VBoxContainer" unique_id=1921301134]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
@@ -82,58 +122,52 @@ text = "12.3"
 label_settings = ExtResource("1_0wfyh")
 horizontal_alignment = 1
 
-[node name="SatisfactionBar" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=94330407 instance=ExtResource("2_sugp2")]
+[node name="Effects" type="Label" parent="Ui/HBoxContainer/VBoxContainer" unique_id=1760198497]
+layout_mode = 2
+text = "Effects"
+
+[node name="EffectRoot" type="VBoxContainer" parent="Ui/HBoxContainer/VBoxContainer" unique_id=298605840]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-fill_mode = 3
 
-[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1626407153]
+[node name="VBoxContainer3" type="VBoxContainer" parent="Ui/HBoxContainer" unique_id=1626407153]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/HBoxContainer/VBoxContainer3" unique_id=1803114277]
+[node name="CenterContainer" type="CenterContainer" parent="Ui/HBoxContainer/VBoxContainer3" unique_id=1803114277]
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="RescueIndicator" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer3/CenterContainer" unique_id=1973947051]
+[node name="RescueIndicator" type="Control" parent="Ui/HBoxContainer/VBoxContainer3/CenterContainer" unique_id=1973947051]
 unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_tipki")
 layout_mode = 2
 script = ExtResource("5_tefeu")
 early_tolerance = 0.3
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1344443821]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Ui/HBoxContainer" unique_id=1344443821]
+material = SubResource("CanvasItemMaterial_85g3d")
 layout_mode = 2
 
-[node name="Portrait" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=788944423]
+[node name="Portrait" type="Panel" parent="Ui/HBoxContainer/VBoxContainer2" unique_id=788944423]
 custom_minimum_size = Vector2(250, 250)
 layout_mode = 2
 
-[node name="Portrait" parent="MarginContainer/HBoxContainer/VBoxContainer2/Portrait" unique_id=1346849253 instance=ExtResource("6_tipki")]
-position = Vector2(169, 83)
+[node name="Portrait" parent="Ui/HBoxContainer/VBoxContainer2/Portrait" unique_id=1346849253 instance=ExtResource("6_tipki")]
+material = SubResource("CanvasItemMaterial_choun")
+position = Vector2(127, 125)
 
-[node name="Effects" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=150550460]
+[node name="SatisfactionBar" parent="Ui/HBoxContainer/VBoxContainer2" unique_id=1461177295 instance=ExtResource("2_sugp2")]
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-text = "Effects"
-
-[node name="EffectRoot" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1506273204]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="Coca" parent="." unique_id=409038421 instance=ExtResource("8_tipki")]
-position = Vector2(568, 315)
-scale = Vector2(0.2, 0.2)
-
-[node name="Test" parent="." unique_id=144964052 instance=ExtResource("9_85g3d")]
-position = Vector2(753, 488)
-scale = Vector2(0.2, 0.2)
-description = "Test"
+size_flags_horizontal = 4
+stretch_margin_left = 6
 
 [node name="SoundManager" type="Node" parent="." unique_id=1193907830]
 script = ExtResource("9_choun")
 metadata/_custom_type_script = "uid://w32mi15cejwo"
 
-[connection signal="used" from="Coca" to="." method="_on_item_used"]
-[connection signal="used" from="Test" to="." method="_on_item_used"]
+[node name="PopupSpawn" type="Marker2D" parent="." unique_id=466246173]
+position = Vector2(577, 250)

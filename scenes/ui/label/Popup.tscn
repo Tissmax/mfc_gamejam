@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bg0364av5sald"]
+
+[ext_resource type="Script" uid="uid://bpswwam4u42t3" path="res://scenes/ui/label/popup.gd" id="1_n66of"]
+[ext_resource type="Texture2D" uid="uid://cdf781apg08qf" path="res://assets/Heart.png" id="2_4avr3"]
+[ext_resource type="LabelSettings" uid="uid://bwy2uv3n85s5x" path="res://scenes/ui/label/label_settings.tres" id="2_w57o1"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_w57o1"]
+light_mode = 1
+
+[node name="Popup" type="VBoxContainer" unique_id=783271868]
+z_index = 2
+material = SubResource("CanvasItemMaterial_w57o1")
+offset_right = 48.0
+offset_bottom = 51.0
+script = ExtResource("1_n66of")
+fall_duration = 1.0
+
+[node name="Label" type="Label" parent="." unique_id=146399955]
+layout_mode = 2
+text = "500"
+label_settings = ExtResource("2_w57o1")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1295952314]
+layout_mode = 2
+texture = ExtResource("2_4avr3")
+stretch_mode = 5
