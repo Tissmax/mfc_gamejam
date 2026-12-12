@@ -12,12 +12,17 @@ config_version=5
 
 config/name="mfc gamejam"
 run/main_scene="uid://cfyw2a4imy5l"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-GameManager="*uid://517rgqodyilv"
+GameManager="*res://scripts/game_manager.gd"
+
+[display]
+
+window/size/mode=3
+window/stretch/mode="viewport"
 
 [input]
 
@@ -38,4 +43,5 @@ mouse_click={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"

@@ -14,6 +14,7 @@ signal failure
 @export var TARGET_COLOR_HIT := Color(0.7, 1.0, 0.7, 0.95)
 @export var SUCCESS_COLOR := Color(0.55, 0.9, 0.55)
 @export var FAILURE_COLOR := Color(0.9, 0.3, 0.3)
+@export var LATE_ZONE_COLOR := Color(0,0,0,0)
 
 var _t := 0.0
 var _active := false
@@ -28,7 +29,7 @@ func start() -> void:
 	visible = true
 
 func _too_much() -> bool:
-	return GameManager.is_clicking_too_much()
+	return !GameManager.is_clicking_too_little()
 
 func _in_window() -> bool:
 	return _t >= duration - early_tolerance and _t <= duration + late_tolerance
@@ -71,11 +72,26 @@ func _register(ok: bool) -> void:
 			_suppressed = true   # on masque la cible et l'anneau
 	_play_burst(ok)
 
+func _radius_at(t: float) -> float:
+	var progress := clampf(t / duration, 0.0, 1.0)
+	return lerpf(max_radius, target_radius, ease(progress, ease_curve))
+
 func _draw() -> void:
 	if _active and not _suppressed:
-		var progress := clampf(_t / duration, 0.0, 1.0)
-		var radius := lerpf(max_radius, target_radius, ease(progress, ease_curve))
-		draw_circle(Vector2.ZERO, target_radius, TARGET_COLOR_HIT if _in_window() else TARGET_COLOR)
+		var r_early := _radius_at(duration - early_tolerance)
+		var radius := _radius_at(_t)
+		var in_window := _in_window()
+
+		# Zone d'échec "trop tard" : le disque intérieur
+		draw_circle(Vector2.ZERO, target_radius, LATE_ZONE_COLOR)
+
+		# Zone de réussite : la bande entre target_radius et r_early
+		var band_color := TARGET_COLOR_HIT if in_window else TARGET_COLOR
+		var mid := (r_early + target_radius) * 0.5
+		var width := r_early - target_radius
+		draw_arc(Vector2.ZERO, mid, 0.0, TAU, 64, band_color, width)
+
+		# Anneau mobile
 		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, Color.WHITE, 5.0)
 
 	for b in _bursts:

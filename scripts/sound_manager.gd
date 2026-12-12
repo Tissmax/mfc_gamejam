@@ -1,63 +1,63 @@
+class_name SoundManager
 extends Node
 
-var current_sound: AudioStreamMP3
-var player: AudioStreamPlayer
-var playing: bool = false
-var current_satisfaction: float = 0
-var loops_by_satisfaction: Dictionary[int, String] = {
-	0: "",
-	25:"",
-	50:"",
-	75:""
+const BPM := 100.0          # à adapter à tes morceaux
+const BEATS_PER_BAR := 4
+const BEATS_PER_LOOP := 32  # nombre de temps d'une boucle complète (ex. 4 mesures)
+const FADE_BEATS := 1.0
+
+var loops_by_satisfaction: Dictionary[GameManager.Levels, String] = {
+  GameManager.Levels.DEPRESSED: "res://assets/musique/depressed.mp3",
+  GameManager.Levels.NORMAL: "res://assets/musique/normal.mp3",
+  GameManager.Levels.EXITED: "res://assets/musique/exited.mp3",
+  GameManager.Levels.CRAZY: "res://assets/musique/crazy.mp3",
+  GameManager.Levels.HAPPY: "res://assets/musique/happy.mp3",
 }
-var loaded: Array[int]
 
-func _process(_delta: float) -> void:
-	if playing:
-		if current_satisfaction <= 25:
-			play_new_sound(0)
-		if current_satisfaction > 25 and current_satisfaction <= 50:
-			play_new_sound(25)
-		if current_satisfaction > 50 and current_satisfaction <= 75:
-			play_new_sound(50)
-		if current_satisfaction > 75:
-			play_new_sound(75)
+var player: AudioStreamPlayer
+var playback: AudioStreamPlaybackInteractive
+var clip_by_level: Dictionary = {}   # niveau -> index du clip
 
-func play_new_sound(index: int):
-	var sound =	load_mp3(index)
-	if !sound:
-		return
-	if !current_sound:
-		setup_player(sound)
-	await player.finished
-	setup_player(sound)
+func _ready() -> void:
+  var interactive := AudioStreamInteractive.new()
+  interactive.clip_count = loops_by_satisfaction.size()
 
-func load_mp3(index: int) -> AudioStreamMP3:
-	if check_loaded(index):
-		return
-	else:
-		var path = loops_by_satisfaction[index]
-		loaded.append(index)
-		var file = FileAccess.open(path, FileAccess.READ)
-		var sound = AudioStreamMP3.new()
-		sound.data = file.get_buffer(file.get_length())
-		sound.loop = true
-		return sound
+  var i := 0
+  for level in loops_by_satisfaction:
+    var stream: AudioStreamMP3 = load(loops_by_satisfaction[level])
+    stream.loop = true
+    stream.bpm = BPM
+    stream.beat_count = BEATS_PER_LOOP
+    stream.bar_beats = BEATS_PER_BAR
+    interactive.set_clip_name(i, str(level))
+    interactive.set_clip_stream(i, stream)
+    clip_by_level[level] = i
+    i += 1
 
-func play():
-	playing = true
-	player = AudioStreamPlayer.new()
-	add_child(player)
-	
-func stop():
-	playing = false
-	if player:
-		player.queue_free()
+  # Toute transition, de n'importe quel clip vers n'importe quel autre :
+  # attendre la prochaine mesure, repartir du début du nouveau clip, crossfade.
+  interactive.add_transition(
+    AudioStreamInteractive.CLIP_ANY,
+    AudioStreamInteractive.CLIP_ANY,
+    AudioStreamInteractive.TRANSITION_FROM_TIME_NEXT_BAR,
+    AudioStreamInteractive.TRANSITION_TO_TIME_START,
+    AudioStreamInteractive.FADE_CROSS,
+    FADE_BEATS
+  )
+  interactive.initial_clip = clip_by_level[GameManager.current_level]
 
-func check_loaded(key: int) -> bool:
-	return loaded.has(key)
+  player = AudioStreamPlayer.new()
+  add_child(player)
+  player.stream = interactive
+  player.play()
+  playback = player.get_stream_playback()
 
-func setup_player(sound: AudioStreamMP3):
-	current_sound = sound
-	player.stream = sound
-	player.play()
+  GameManager.level_changed.connect(_on_new_level)
+
+func _on_new_level(level: int) -> void:
+  if clip_by_level.has(level):
+    playback.switch_to_clip(clip_by_level[level])
+
+func stop() -> void:
+  if player:
+    player.stop()  

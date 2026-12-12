@@ -6,6 +6,7 @@ var window_duration: float
 var _cps: float = 0.0
 var _last_click: float = -1.0
 var smoothing: float = 0.3
+var current_clicks: int
 
 func _init(p_satisfaction_curve: Curve, p_window_duration: float = 2.0, p_smoothing: float = 0.3) -> void:
 	satisfaction_curve = p_satisfaction_curve
@@ -26,5 +27,5 @@ func get_clicks_per_second() -> float:
 		return snappedf(minf(_cps, 1.0 / maxf(now - _last_click, 0.001)), 0.1)
 	return 0.0
 
-func get_satisfaction() -> float:
+func get_satisfaction_rate() -> float:
 	return satisfaction_curve.sample_baked(get_clicks_per_second())

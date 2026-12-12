@@ -1,29 +1,35 @@
-extends TextureRect
+extends Sprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-var current_satisfaction
-var texture_by_satisfaction: Dictionary[int, String] = {
-	0:"icon.svg",
-	25:"assets/images.jpg",
-	50:"icon.svg",
-	75:"assets/images.jpg"
-}
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	animation_player.play("normal")
+	GameManager.level_changed.connect(_on_new_level)
 
-
-func _process(_delta: float) -> void:
-	if current_satisfaction <= 25:
-		_change_texture(0)
-	if current_satisfaction > 25 and current_satisfaction <= 50:
-		_change_texture(25)
-	if current_satisfaction > 50 and current_satisfaction <= 75:
-		_change_texture(50)
-	if current_satisfaction > 75:
-		_change_texture(75)
-
-func _change_texture(value: int):
-	if texture_by_satisfaction[value] == texture.resource_path:
-		return
-	texture = load(texture_by_satisfaction[value])
+func _on_new_level(level: int):
+	var previous_level = GameManager.get_next_level(level - 1) 
+	match GameManager.current_level:
+		GameManager.Levels.DEPRESSED:
+			animation_player.play("normal_depressed_trans")
+			await animation_player.animation_finished
+			animation_player.play("depressed")
+		GameManager.Levels.NORMAL:
+			animation_player.play("normal")
+		GameManager.Levels.HAPPY:
+			if previous_level == GameManager.Levels.EXITED:
+				animation_player.play("happy")
+			else:
+				animation_player.play("normal_happy_trans")
+				await animation_player.animation_finished
+				animation_player.play("happy")
+		GameManager.Levels.EXITED:
+			if previous_level == GameManager.Levels.CRAZY:
+				animation_player.play("exited")
+			else:
+				animation_player.play("happy_exited_trans")
+				await animation_player.animation_finished
+				animation_player.play("exited")
+		GameManager.Levels.CRAZY:
+			animation_player.play("exited_crazy_trans")
+			await  animation_player.animation_finished
+			animation_player.play("crazy")
+			
