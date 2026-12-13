@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://d8kneo5xcc8p"]
+
+[ext_resource type="Script" uid="uid://05uagp827728" path="res://scenes/screen.gd" id="1_ec2h6"]
+[ext_resource type="FontFile" uid="uid://82ou7557a53c" path="res://assets/font/VT323-Regular.ttf" id="2_fb3qi"]
+[ext_resource type="AudioStream" uid="uid://dbxppo5ngwnf4" path="res://assets/musique/SoundEffects/dragon-studio-spacebar-tap-376870.mp3" id="3_o44wm"]
+[ext_resource type="Script" uid="uid://jgjoas3fpyow" path="res://addons/flickering_light/flickering_point_light_2d.gd" id="4_4e747"]
+
+[sub_resource type="Gradient" id="Gradient_hm208"]
+offsets = PackedFloat32Array(0, 0.832)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5pab1"]
+gradient = SubResource("Gradient_hm208")
+fill = 1
+fill_from = Vector2(0.48554912, 0.517341)
+fill_to = Vector2(0.91618496, 0.24566475)
+
+[sub_resource type="Gradient" id="Gradient_r2jwc"]
+offsets = PackedFloat32Array(0.288, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hm208"]
+gradient = SubResource("Gradient_r2jwc")
+fill = 1
+fill_from = Vector2(0.5, 0.517341)
+
+[node name="LosseScreen" type="Control" unique_id=942787326]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ec2h6")
+descriptions = Array[String](["You just saved a gentle soul", "But your own sink deeper into darkness.."])
+durations = Array[float]([2.0, 4.0])
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1206981834]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.45490196, 0.3372549, 0.60784316, 1)
+
+[node name="Description" type="RichTextLabel" parent="." unique_id=1660915613]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -493.0
+offset_top = -28.5
+offset_right = 493.0
+offset_bottom = 28.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.5882353, 0.9843137, 0.78039217, 1)
+theme_override_fonts/normal_font = ExtResource("2_fb3qi")
+theme_override_font_sizes/normal_font_size = 56
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.95454544
+
+[node name="Hit" type="AudioStreamPlayer" parent="." unique_id=1656138685]
+stream = ExtResource("3_o44wm")
+
+[node name="FlickeringPointLight2D" type="PointLight2D" parent="." unique_id=839160525]
+position = Vector2(574, 313.00003)
+scale = Vector2(9.2958975, 8.261718)
+texture = SubResource("GradientTexture2D_5pab1")
+script = ExtResource("4_4e747")
+pattern = "mmmmmmmmmammamamaaamammma"
+speed = 4.0
+phase = 0.47
+max_energy = 1.0
+metadata/_custom_type_script = "uid://jgjoas3fpyow"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=400289097]
+position = Vector2(583, 315)
+scale = Vector2(19.21875, 10.84375)
+blend_mode = 1
+texture = SubResource("GradientTexture2D_hm208")

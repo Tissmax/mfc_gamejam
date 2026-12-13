@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://demy32n7s7i8i"]
+
+[ext_resource type="Script" uid="uid://bfihd101dpuyw" path="res://scenes/items/item_effect.gd" id="1_kfvre"]
+[ext_resource type="FontFile" uid="uid://82ou7557a53c" path="res://assets/font/VT323-Regular.ttf" id="1_pf44r"]
+[ext_resource type="Material" uid="uid://beqhawiotayu2" path="res://scenes/ui/item_effect.tres" id="2_hhwmd"]
+[ext_resource type="Texture2D" uid="uid://cdf781apg08qf" path="res://assets/Heart.png" id="4_hhwmd"]
+[ext_resource type="Texture2D" uid="uid://doptji8vdu828" path="res://assets/SmileFaceIcon.png" id="5_45mk3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_45mk3"]
+font = ExtResource("1_pf44r")
+font_size = 40
+outline_size = 2
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hhwmd"]
+light_mode = 1
+
+[node name="ItemEffect" type="HBoxContainer" unique_id=852162456 node_paths=PackedStringArray("label")]
+offset_right = 32.0
+offset_bottom = 40.0
+mouse_filter = 2
+alignment = 1
+script = ExtResource("1_kfvre")
+label = NodePath("Label")
+icons = Dictionary[int, Texture2D]({
+0: ExtResource("4_hhwmd"),
+1: ExtResource("4_hhwmd"),
+2: ExtResource("5_45mk3")
+})
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=43794909]
+material = ExtResource("2_hhwmd")
+layout_mode = 2
+text = "+2"
+label_settings = SubResource("LabelSettings_45mk3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1708597112]
+material = SubResource("CanvasItemMaterial_hhwmd")
+layout_mode = 2
+texture = ExtResource("5_45mk3")
+stretch_mode = 3

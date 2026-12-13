@@ -1,7 +1,9 @@
 [gd_resource type="LabelSettings" format=3 uid="uid://bwy2uv3n85s5x"]
 
-[sub_resource type="SystemFont" id="SystemFont_ktxls"]
+[ext_resource type="FontFile" uid="uid://82ou7557a53c" path="res://assets/font/VT323-Regular.ttf" id="1_x8pdq"]
 
 [resource]
-font = SubResource("SystemFont_ktxls")
-font_size = 20
+resource_local_to_scene = true
+font = ExtResource("1_x8pdq")
+font_size = 28
+font_color = Color(0.96862745, 1, 0.68235296, 1)

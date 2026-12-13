@@ -2,6 +2,7 @@ extends Node
 
 signal satisfaction_changed(value: float)
 signal level_changed(level: Levels)
+signal game_end
 
 const DOWN_MARGIN := 2.0
 
@@ -15,29 +16,87 @@ enum Levels {
 
 var clicks_to_next_level: Dictionary[Levels, int]
 var clicks_loss_per_level: Dictionary[Levels, int]
-var handler: SatisfactionHandler
+
+var handler := SatisfactionHandler.new()
 var current_level: Levels = Levels.NORMAL
-var effects: Array[Effect]:
-	set(value):
-		_apply_effects(value)
+var satisfaction: float = 10.0
+var max_low_click_multiplier:= 22.0
+var loss_curve: Curve
+var _game_ended := false
+# --- Clic ---
+var base_click_value := 1.0
+var min_cps := 5.0         # en dessous, la satisfaction baisse
 
-var progress_decrease_rate
+# source (Effect) -> valeur
+var _multipliers: Dictionary = {}
+var _extra_clicks: Dictionary = {}
 
+# Clics par seconde (vrais clics du joueur, sans les bonus)
 var clicks: float:
 	get():
 		return handler.get_clicks_per_second()
 
-var satisfaction: float = 10
+var satisfaction_multiplier: float:
+	get():
+		var m := 1.0
+		for v in _multipliers.values():
+			m *= v
+		return m
 
-func _process(delta: float) -> void:
-	if handler == null or clicks_to_next_level.is_empty():
+var clicks_per_click: int:
+	get():
+		var n := 0
+		for v in _extra_clicks.values():
+			n += int(v)
+		return n
+
+
+# ---------- API appelée par l'UI ----------
+func register_click() -> void:
+	handler.register_click()          # mesure la cadence
+	add_satisfaction(get_click_value())
+
+func get_click_value() -> float:
+	return (base_click_value + clicks_per_click) * satisfaction_multiplier
+
+func add_satisfaction(amount: float) -> void:
+	if clicks_to_next_level.is_empty():
 		return
-	var rate := handler.get_satisfaction_rate()
-	if is_clicking_too_little():
-		rate *= progress_decrease_rate
-	satisfaction = clampf(satisfaction + rate * delta, 0.0, get_max_satisfaction())
+	satisfaction = clampf(satisfaction + amount, 0.0, get_max_satisfaction())
 	satisfaction_changed.emit(satisfaction)
+	_check_level_change()
+	_check_victory()
 
+func is_clicking_too_little() -> bool:
+	return clicks < min_cps
+
+
+# ---------- Effets ----------
+func handle_satisfaction_multiplier(effect: Effect) -> void:
+	_apply_timed(_multipliers, effect, effect.value)
+
+func handle_extra_clicks(effect: Effect) -> void:
+	_apply_timed(_extra_clicks, effect, effect.value)
+
+func _apply_timed(store: Dictionary, effect: Effect, value: float) -> void:
+	store[effect] = value
+	if effect.time > 0.0:
+		get_tree().create_timer(effect.time).timeout.connect(
+			func(): store.erase(effect)
+		)
+
+# ---------- Boucle ----------
+func _process(delta: float) -> void:
+	if clicks_to_next_level.is_empty():
+		return
+	var loss: float = get_loss_per_second() * get_low_click_multiplier()
+	satisfaction = maxf(satisfaction - loss * delta, 0.0)
+	satisfaction_changed.emit(satisfaction)
+	_check_level_change()
+	_check_victory()
+
+# ---------- Niveaux ----------
+func _check_level_change() -> void:
 	if current_level < Levels.CRAZY and satisfaction >= get_clicks_to_unlock():
 		update_level(1)
 	elif current_level > Levels.DEPRESSED and satisfaction < get_lower_threshold() - DOWN_MARGIN:
@@ -45,7 +104,7 @@ func _process(delta: float) -> void:
 
 func update_level(direction: int = 1) -> void:
 	current_level = get_next_level(direction)
-	level_changed.emit(current_level)   # on ne touche plus à satisfaction
+	level_changed.emit(current_level)
 
 func get_lower_threshold() -> float:
 	if current_level == Levels.DEPRESSED:
@@ -69,16 +128,6 @@ func get_next_level(direction: int):
 		return Levels.DEPRESSED
 	return index as Levels
 
-func is_clicking_too_little():
-	return clicks < 5
-
-func _apply_effects(value: Variant):
-	if value is Array:
-		for v in value:
-			v.apply()
-	else:
-		value.apply()
-
 func get_clicks_to_unlock():
 	if current_level == Levels.CRAZY:
 		return get_max_satisfaction()
@@ -87,9 +136,6 @@ func get_clicks_to_unlock():
 func get_click_loss():
 	return clicks_loss_per_level[current_level]
 
-func handle_item(_item: Item):
-	pass
-
 func get_max_satisfaction() -> float:
 	if clicks_to_next_level.is_empty():
 		return 0.0
@@ -97,10 +143,11 @@ func get_max_satisfaction() -> float:
 	var m := 0.0
 	for level in clicks_to_next_level:
 		if level != Levels.CRAZY:
-			m = maxf(m, float(clicks_to_next_level[level])) * 1.5
-	return m
+			m = maxf(m, float(clicks_to_next_level[level]))
+	return m * 1.5
 
 func start() -> void:
+	_game_ended = false
 	current_level = Levels.NORMAL
 	var low := get_lower_threshold()
 	var high := float(get_clicks_to_unlock())
@@ -108,3 +155,20 @@ func start() -> void:
 	level_changed.emit(current_level)
 	satisfaction_changed.emit(satisfaction)
 
+func get_loss_per_second() -> float:
+	if loss_curve == null:
+		return 0.0
+	return loss_curve.sample_baked(current_level)
+
+func get_low_click_multiplier() -> float:
+	if clicks >= min_cps:
+		return 1.0
+	var deficit := 1.0 - clicks / min_cps   # 0 si on est au seuil, 1 si on ne clique plus
+	return lerpf(1.0, max_low_click_multiplier, deficit)
+
+func _check_victory() -> void:
+	if _game_ended:
+		return
+	if current_level == Levels.CRAZY and satisfaction >= get_max_satisfaction():
+		_game_ended = true
+		game_end.emit()

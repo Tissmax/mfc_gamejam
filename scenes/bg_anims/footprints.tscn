@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://cchj6gs520xh1"]
+
+[ext_resource type="Texture2D" uid="uid://8l405toofkak" path="res://assets/bg_anims/footprints.png" id="1_1pf2y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pf2y"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(0, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8wwa"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(1152, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qeuvv"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(2304, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8o1e"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(3456, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cmmc"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(4608, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rr61"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(5760, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0ci7"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(6912, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4noqk"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(8064, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qc1nm"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(9216, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dwpb"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(10368, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31j45"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(11520, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_px36q"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(12672, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hx6vv"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(13824, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hbku"]
+atlas = ExtResource("1_1pf2y")
+region = Rect2(14976, 0, 1152, 648)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w0sy3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pf2y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8wwa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qeuvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8o1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1cmmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rr61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0ci7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4noqk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qc1nm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dwpb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31j45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_px36q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hx6vv")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_8hbku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pf2y")
+}],
+"loop": false,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Footprints" type="AnimatedSprite2D" unique_id=1426386359]
+sprite_frames = SubResource("SpriteFrames_w0sy3")
+frame = 14
+frame_progress = 1.0

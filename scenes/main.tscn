@@ -4,24 +4,95 @@
 [ext_resource type="Script" uid="uid://dh60xhrufnti3" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://ptu4y7k1boi6" path="res://scenes/ui/satisfaction_bar.tscn" id="2_sugp2"]
 [ext_resource type="Texture2D" uid="uid://djgw8krfrhu51" path="res://assets/background.png" id="2_tipki"]
+[ext_resource type="PackedScene" uid="uid://cchj6gs520xh1" path="res://scenes/bg_anims/footprints.tscn" id="3_2wyq8"]
+[ext_resource type="Script" uid="uid://b18q04f4ikvj3" path="res://scenes/ambiance.gd" id="3_choun"]
+[ext_resource type="Texture2D" uid="uid://dds458b5stt84" path="res://assets/bg_anims/loosescreen.png" id="3_qkpxi"]
 [ext_resource type="Script" uid="uid://jgjoas3fpyow" path="res://addons/flickering_light/flickering_point_light_2d.gd" id="3_tipki"]
+[ext_resource type="Script" uid="uid://k77g23pudbps" path="res://scenes/anims.gd" id="3_vxglm"]
+[ext_resource type="Texture2D" uid="uid://ct5np1q7asggm" path="res://assets/bg_anims/winscreen.png" id="4_5q0nq"]
+[ext_resource type="Texture2D" uid="uid://b15a7baeyab7k" path="res://assets/menu.png" id="4_85g3d"]
+[ext_resource type="PackedScene" uid="uid://c2kiymruyaj10" path="res://scenes/bg_anims/mouse.tscn" id="4_vxglm"]
 [ext_resource type="Script" uid="uid://barmwos75adv4" path="res://scenes/ui/rescue_indicator.gd" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cja387flr0h8r" path="res://scenes/portrait.tscn" id="6_tipki"]
 [ext_resource type="Script" uid="uid://w32mi15cejwo" path="res://scripts/sound_manager.gd" id="9_choun"]
+[ext_resource type="AudioStream" uid="uid://bosje6m01a1uc" path="res://assets/musique/SoundEffects/HitSpace.mp3" id="10_muem4"]
+[ext_resource type="StyleBox" uid="uid://cq8f5vv5t8qx7" path="res://scenes/ui/no_line.tres" id="10_vxglm"]
+[ext_resource type="AudioStream" uid="uid://cwucqx1iof4kx" path="res://assets/musique/SoundEffects/universfield-swoosh-027-454865.mp3" id="13_og1vs"]
+[ext_resource type="Script" uid="uid://tla5hqb3w01k" path="res://scenes/camera_2d.gd" id="18_dp3eg"]
+[ext_resource type="Script" uid="uid://bnu0am7tp8pcv" path="res://scripts/items/items_spawner.gd" id="19_0ld40"]
+[ext_resource type="PackedScene" uid="uid://dbg15mevsw0mh" path="res://scenes/items/candy.tscn" id="20_gqmmt"]
+[ext_resource type="PackedScene" uid="uid://crovt2d20hq5f" path="res://scenes/items/defib.tscn" id="21_y6deb"]
+[ext_resource type="PackedScene" uid="uid://csuifuc1c2pbs" path="res://scenes/items/pills.tscn" id="22_og1vs"]
+[ext_resource type="PackedScene" uid="uid://5yssu5eofod8" path="res://scenes/items/snack.tscn" id="23_2wyq8"]
+[ext_resource type="PackedScene" uid="uid://du7ins41xyx4b" path="res://scenes/items/drink.tscn" id="24_vxglm"]
+[ext_resource type="PackedScene" uid="uid://t3lymr02rh5e" path="res://scenes/items/steto.tscn" id="24_yq6so"]
+[ext_resource type="PackedScene" uid="uid://c74cl47biegjq" path="res://scenes/items/seringue.tscn" id="25_fv21b"]
+[ext_resource type="PackedScene" uid="uid://djq5up4tbffci" path="res://scenes/items/trousse.tscn" id="26_tel4y"]
+[ext_resource type="Shader" uid="uid://co8nt7dd3au0h" path="res://scenes/font.gdshader" id="28_yq6so"]
+[ext_resource type="FontFile" uid="uid://82ou7557a53c" path="res://assets/font/VT323-Regular.ttf" id="29_fv21b"]
+[ext_resource type="Script" uid="uid://bjba2qcc164qx" path="res://scenes/label.gd" id="30_fv21b"]
+[ext_resource type="PackedScene" uid="uid://cj07e7awkpwkl" path="res://scenes/start_screen.tscn" id="30_tel4y"]
 
-[sub_resource type="Curve" id="Curve_jyhfs"]
-_limits = [-5.0, 25.0, 0.0, 15.0]
-_data = [Vector2(0, -5), 0.0, 2.8, 0, 0, Vector2(10.6, 16.136364), 0.0, 0.0, 0, 0, Vector2(14.950001, 25), -0.022697989, 0.0, 0, 0]
-point_count = 3
+[sub_resource type="Curve" id="Curve_y6deb"]
+_limits = [0.0, 6.0, 0.0, 5.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(5, 6), 1.6800001, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fv21b"]
+atlas = ExtResource("2_tipki")
+region = Rect2(0, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tel4y"]
+atlas = ExtResource("2_tipki")
+region = Rect2(1152, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgi5k"]
+atlas = ExtResource("3_qkpxi")
+region = Rect2(0, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8jky"]
+atlas = ExtResource("4_5q0nq")
+region = Rect2(0, 0, 1152, 648)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qkpxi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fv21b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tel4y")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgi5k")
+}],
+"loop": false,
+"name": &"loose",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8jky")
+}],
+"loop": false,
+"name": &"win",
+"speed": 5.0
+}]
 
 [sub_resource type="Gradient" id="Gradient_o6xl0"]
-offsets = PackedFloat32Array(0, 0.768)
-colors = PackedColorArray(0, 0, 0, 1, 0.83137256, 0.827451, 0.827451, 1)
+offsets = PackedFloat32Array(0.036, 0.744, 0.868)
+colors = PackedColorArray(0.10872076, 0.10872077, 0.10872071, 1, 0.4920286, 0.48528022, 0.48528415, 1, 0.6305704, 0.6238871, 0.6238898, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_tipki"]
 gradient = SubResource("Gradient_o6xl0")
 fill = 1
-fill_from = Vector2(0.50289017, 0.63583815)
+fill_from = Vector2(0.50578034, 0.5433526)
+fill_to = Vector2(0.9393064, 0.11849711)
 
 [sub_resource type="Gradient" id="Gradient_85g3d"]
 colors = PackedColorArray(0.55828667, 0.55828655, 0.55828655, 1, 0, 0, 0, 1)
@@ -32,33 +103,33 @@ fill = 1
 fill_from = Vector2(0.5, 0.4768786)
 fill_to = Vector2(0.9219653, 0.21387284)
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tipki"]
-light_mode = 1
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_85g3d"]
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ya4ey"]
 light_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_choun"]
 light_mode = 1
 
-[node name="Main" type="Control" unique_id=2078399807]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_muem4"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tipki"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tel4y"]
+shader = ExtResource("28_yq6so")
+shader_parameter/skew = -0.2
+
+[node name="Main" type="Node" unique_id=2104365765]
 script = ExtResource("1_jyhfs")
 progress_decrease_rate = 15.0
-click_rate_curve = SubResource("Curve_jyhfs")
+click_loss = SubResource("Curve_y6deb")
 click_window = 0.25
 clicks_to_next_level = Dictionary[int, int]({
-0: 150,
+0: 100,
 1: 400,
-2: 600,
-3: 800,
-4: 1200
+2: 1000,
+3: 2000,
+4: 4000
 })
 clicks_loss_per_level = Dictionary[int, int]({
 0: 2,
@@ -68,18 +139,39 @@ clicks_loss_per_level = Dictionary[int, int]({
 4: 12
 })
 label_popup_color = Color(1, 1, 1, 1)
+nb_hits_to_loose = 11
 
-[node name="Fond" type="Sprite2D" parent="." unique_id=1565838549]
-position = Vector2(574, 326)
-texture = ExtResource("2_tipki")
+[node name="Fond" type="AnimatedSprite2D" parent="." unique_id=1808342805]
+position = Vector2(576, 326)
+sprite_frames = SubResource("SpriteFrames_qkpxi")
+animation = &"hit"
+
+[node name="Anims" type="Node" parent="." unique_id=1487070727]
+script = ExtResource("3_vxglm")
+min_delay = 10.0
+max_delay = 15.0
+
+[node name="Footprints" parent="Anims" unique_id=1426386359 instance=ExtResource("3_2wyq8")]
+visible = false
+position = Vector2(575, 326)
+frame = 3
+frame_progress = 0.86481684
+
+[node name="Mouse" parent="Anims" unique_id=1663430245 instance=ExtResource("4_vxglm")]
+visible = false
+position = Vector2(575, 326)
 
 [node name="Lights" type="Node2D" parent="." unique_id=1214413829]
+visible = false
 
 [node name="Ambiance" type="PointLight2D" parent="Lights" unique_id=338191547]
-position = Vector2(573, 324)
-scale = Vector2(18, 10.375001)
+position = Vector2(576.5, 320.5)
+scale = Vector2(18.015625, 10.265625)
 blend_mode = 1
 texture = SubResource("GradientTexture2D_tipki")
+script = ExtResource("3_choun")
+flash_color = Color(0.99215686, 0.5529412, 0.64705884, 1)
+base_color = Color(0.6313726, 0.62352943, 0.62352943, 1)
 
 [node name="Left" type="PointLight2D" parent="Lights" unique_id=441817450]
 position = Vector2(419.50015, 253.49997)
@@ -98,10 +190,22 @@ pattern = "mmaaaammm"
 speed = 4.0
 metadata/_custom_type_script = "uid://jgjoas3fpyow"
 
+[node name="Node2D" type="Node2D" parent="." unique_id=1772443914]
+
+[node name="Menu" type="Sprite2D" parent="Node2D" unique_id=951101415]
+material = SubResource("CanvasItemMaterial_ya4ey")
+position = Vector2(1004.75, 345.41663)
+scale = Vector2(1.9366665, 1.9366665)
+texture = ExtResource("4_85g3d")
+
+[node name="Portrait2" parent="Node2D" unique_id=1346849253 instance=ExtResource("6_tipki")]
+material = SubResource("CanvasItemMaterial_choun")
+position = Vector2(982, 157)
+
 [node name="Ui" type="MarginContainer" parent="." unique_id=1912552484]
-layout_mode = 0
 offset_right = 1152.0
-offset_bottom = 648.0
+offset_bottom = 775.0
+mouse_filter = 2
 theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
@@ -110,64 +214,128 @@ theme_override_constants/margin_bottom = 25
 [node name="HBoxContainer" type="HBoxContainer" parent="Ui" unique_id=1249535065]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Ui/HBoxContainer" unique_id=346325671]
-custom_minimum_size = Vector2(120, 0)
+[node name="EffectsRoot" type="VBoxContainer" parent="Ui/HBoxContainer" unique_id=1626407153 groups=["effect_labels_container"]]
+custom_minimum_size = Vector2(650, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator" type="HSeparator" parent="Ui/HBoxContainer/EffectsRoot" unique_id=2083655338]
+layout_mode = 2
+theme_override_constants/separation = 70
+theme_override_styles/separator = ExtResource("10_vxglm")
+
+[node name="VSeparator" type="VSeparator" parent="Ui/HBoxContainer" unique_id=560032698]
+layout_mode = 2
+theme_override_constants/separation = 100
+theme_override_styles/separator = ExtResource("10_vxglm")
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="Ui/HBoxContainer" unique_id=721386951]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Ui/HBoxContainer/VBoxContainer4" unique_id=1532215626]
+layout_mode = 2
+theme_override_constants/margin_left = 81
+theme_override_constants/margin_top = 250
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 150
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/HBoxContainer/VBoxContainer4/MarginContainer" unique_id=197731456]
 layout_mode = 2
 
-[node name="ClickRate" type="Label" parent="Ui/HBoxContainer/VBoxContainer" unique_id=1921301134]
+[node name="SatisfactionBar" parent="Ui/HBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer" unique_id=1461177295 instance=ExtResource("2_sugp2")]
+custom_minimum_size = Vector2(50, 300)
+layout_mode = 2
+stretch_margin_left = 6
+
+[node name="ClickRate" type="Label" parent="Ui/HBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer" unique_id=1921301134]
 unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_muem4")
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
 text = "12.3"
 label_settings = ExtResource("1_0wfyh")
 horizontal_alignment = 1
 
-[node name="Effects" type="Label" parent="Ui/HBoxContainer/VBoxContainer" unique_id=1760198497]
-layout_mode = 2
-text = "Effects"
-
-[node name="EffectRoot" type="VBoxContainer" parent="Ui/HBoxContainer/VBoxContainer" unique_id=298605840]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="VBoxContainer3" type="VBoxContainer" parent="Ui/HBoxContainer" unique_id=1626407153]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="CenterContainer" type="CenterContainer" parent="Ui/HBoxContainer/VBoxContainer3" unique_id=1803114277]
-custom_minimum_size = Vector2(0, 25)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="RescueIndicator" type="Control" parent="Ui/HBoxContainer/VBoxContainer3/CenterContainer" unique_id=1973947051]
-unique_name_in_owner = true
-material = SubResource("CanvasItemMaterial_tipki")
-layout_mode = 2
-script = ExtResource("5_tefeu")
-early_tolerance = 0.3
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="Ui/HBoxContainer" unique_id=1344443821]
-material = SubResource("CanvasItemMaterial_85g3d")
-layout_mode = 2
-
-[node name="Portrait" type="Panel" parent="Ui/HBoxContainer/VBoxContainer2" unique_id=788944423]
-custom_minimum_size = Vector2(250, 250)
-layout_mode = 2
-
-[node name="Portrait" parent="Ui/HBoxContainer/VBoxContainer2/Portrait" unique_id=1346849253 instance=ExtResource("6_tipki")]
-material = SubResource("CanvasItemMaterial_choun")
-position = Vector2(127, 125)
-
-[node name="SatisfactionBar" parent="Ui/HBoxContainer/VBoxContainer2" unique_id=1461177295 instance=ExtResource("2_sugp2")]
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-stretch_margin_left = 6
-
 [node name="SoundManager" type="Node" parent="." unique_id=1193907830]
+process_mode = 3
 script = ExtResource("9_choun")
 metadata/_custom_type_script = "uid://w32mi15cejwo"
 
+[node name="EmotionChange" type="AudioStreamPlayer" parent="SoundManager" unique_id=1517230925]
+unique_name_in_owner = true
+stream = ExtResource("13_og1vs")
+volume_db = -10.0
+
+[node name="Hit" type="AudioStreamPlayer" parent="SoundManager" unique_id=122368721]
+unique_name_in_owner = true
+stream = ExtResource("10_muem4")
+volume_db = -5.0
+max_polyphony = 15
+
 [node name="PopupSpawn" type="Marker2D" parent="." unique_id=466246173]
 position = Vector2(577, 250)
+
+[node name="RescueIndicator" type="Control" parent="." unique_id=1845648329]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_tipki")
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_tefeu")
+early_tolerance = 0.3
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1648565571]
+anchor_mode = 0
+script = ExtResource("18_dp3eg")
+default_intensity = 10.0
+
+[node name="ItemSpawner" type="Node" parent="." unique_id=246973673 node_paths=PackedStringArray("markers_root", "spawn_container")]
+script = ExtResource("19_0ld40")
+markers_root = NodePath("Markers")
+item_scenes = Array[PackedScene]([ExtResource("20_gqmmt"), ExtResource("21_y6deb"), ExtResource("22_og1vs"), ExtResource("23_2wyq8"), ExtResource("24_vxglm"), ExtResource("24_yq6so"), ExtResource("25_fv21b"), ExtResource("26_tel4y")])
+spawn_container = NodePath("Items")
+max_items = 3
+
+[node name="Markers" type="Node" parent="ItemSpawner" unique_id=2120585853]
+
+[node name="Marker2D" type="Marker2D" parent="ItemSpawner/Markers" unique_id=1503925142]
+position = Vector2(220, 411)
+
+[node name="Marker2D2" type="Marker2D" parent="ItemSpawner/Markers" unique_id=15583530]
+position = Vector2(153, 484)
+
+[node name="Marker2D3" type="Marker2D" parent="ItemSpawner/Markers" unique_id=67330135]
+position = Vector2(375, 291)
+
+[node name="Marker2D4" type="Marker2D" parent="ItemSpawner/Markers" unique_id=1645792181]
+position = Vector2(96, 116)
+
+[node name="Items" type="Node2D" parent="ItemSpawner" unique_id=1731699952]
+
+[node name="Label" type="Label" parent="." unique_id=747717021]
+material = SubResource("ShaderMaterial_tel4y")
+offset_left = 91.00001
+offset_top = 147.0
+offset_right = 131.0
+offset_bottom = 208.0
+rotation = -0.34906584
+theme_override_fonts/font = ExtResource("29_fv21b")
+text = "350
+"
+label_settings = ExtResource("1_0wfyh")
+script = ExtResource("30_fv21b")
+
+[node name="StartScreen" parent="." unique_id=942787326 instance=ExtResource("30_tel4y")]
+process_mode = 3
+
+[connection signal="item_removed" from="ItemSpawner" to="." method="on_item_removed"]
+[connection signal="item_spawned" from="ItemSpawner" to="." method="_on_item_spawned"]
+[connection signal="intro_finished" from="StartScreen" to="." method="_on_start_screen_intro_finished"]

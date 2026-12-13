@@ -55,7 +55,7 @@ func _ready() -> void:
   GameManager.level_changed.connect(_on_new_level)
 
 func _on_new_level(level: int) -> void:
-  if clip_by_level.has(level):
+  if clip_by_level.has(level) and playback.get_current_clip_index() != clip_by_level[level]:
     playback.switch_to_clip(clip_by_level[level])
 
 func stop() -> void:

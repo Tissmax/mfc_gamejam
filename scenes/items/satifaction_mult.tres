@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Effect" format=3 uid="uid://lde40sqhr71d"]
+
+[ext_resource type="Script" uid="uid://drppbsxyjn7k" path="res://scripts/items/effect.gd" id="1_6xkds"]
+
+[resource]
+script = ExtResource("1_6xkds")
+target_property = 2
+value = 150
+metadata/_custom_type_script = "uid://drppbsxyjn7k"

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dbg15mevsw0mh"]
+
+[ext_resource type="Script" uid="uid://bpm5myfpiihhs" path="res://scripts/items/item.gd" id="1_jgeia"]
+[ext_resource type="Texture2D" uid="uid://bjioxtcw6hij3" path="res://assets/items/candy.png" id="2_fat2f"]
+[ext_resource type="Resource" uid="uid://lde40sqhr71d" path="res://scenes/items/satifaction_mult.tres" id="2_syj85"]
+[ext_resource type="Shader" uid="uid://ct1eugvfequxg" path="res://scenes/items/item.gdshader" id="2_tfqyq"]
+[ext_resource type="AudioStream" uid="uid://mls0xfvi8bxj" path="res://assets/musique/SoundEffects/MangerBonbon.mp3" id="5_0b2vj"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jgeia"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u6xce"]
+shader = ExtResource("2_tfqyq")
+shader_parameter/outline_width = 0.10000000475
+shader_parameter/outline_tint = Color(1, 1, 1, 1)
+shader_parameter/atlas_region_pos = Vector2(0, 0)
+shader_parameter/atlas_region_size = Vector2(1, 1)
+shader_parameter/draw_size = Vector2(1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dlprt"]
+radius = 25.0
+
+[sub_resource type="Gradient" id="Gradient_jgeia"]
+colors = PackedColorArray(0.31431612, 0.31431612, 0.3143161, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fat2f"]
+gradient = SubResource("Gradient_jgeia")
+fill = 1
+fill_from = Vector2(0.5, 0.54046243)
+fill_to = Vector2(0.67052025, 0.34971097)
+
+[node name="Candy" type="Node2D" unique_id=144964052 node_paths=PackedStringArray("sprite", "detection", "sound")]
+material = SubResource("CanvasItemMaterial_jgeia")
+script = ExtResource("1_jgeia")
+sprite = NodePath("Sprite2D")
+detection = NodePath("Area2D")
+effect = ExtResource("2_syj85")
+sound = NodePath("Bonbon")
+metadata/_custom_type_script = "uid://bpm5myfpiihhs"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1267648531]
+material = SubResource("ShaderMaterial_u6xce")
+texture = ExtResource("2_fat2f")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=799149305]
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=274966002]
+shape = SubResource("CircleShape2D_dlprt")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=695857900]
+visible = false
+texture = SubResource("GradientTexture2D_fat2f")
+
+[node name="Bonbon" type="AudioStreamPlayer" parent="." unique_id=2012372899]
+unique_name_in_owner = true
+stream = ExtResource("5_0b2vj")

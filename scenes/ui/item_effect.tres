@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://beqhawiotayu2"]
+
+[ext_resource type="Shader" uid="uid://dhikjko72wdqk" path="res://scenes/ui/satisfaction_bar.gdshader" id="1_b2c24"]
+
+[sub_resource type="Gradient" id="Gradient_hhwmd"]
+colors = PackedColorArray(0.45490196, 0.3372549, 0.60784316, 1, 0.45490196, 0.3372549, 0.60784316, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_45mk3"]
+gradient = SubResource("Gradient_hhwmd")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bug2f"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_b2c24")
+shader_parameter/scrollingTexture = SubResource("NoiseTexture2D_bug2f")
+shader_parameter/textureScale = Vector2(0.2, 0.2)
+shader_parameter/angle = 142.226006755735
+shader_parameter/textureSpeed = 1.2050005322375004
+shader_parameter/textureStrength = 0.5
+shader_parameter/maxLineWidth = 2.000000095
+shader_parameter/minLineWidth = 1.0000000475
+shader_parameter/speed = 6.000000285
+shader_parameter/blockSize = 0.0010000000475
+shader_parameter/color = SubResource("GradientTexture1D_45mk3")
+shader_parameter/gradientResolution = 10
+shader_parameter/tolerance = 0.0
